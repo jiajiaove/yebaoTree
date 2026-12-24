@@ -3,19 +3,19 @@
 // Polaroid memories of 叶宝 hang on the photon tree, then drift into the galaxy.
 const MemoryPhotos = (() => {
   const catalog = [
-    { id: "bridal-window", file: "bridal-window.jpg", caption: "白纱窗边" },
-    { id: "birthday-cake", file: "birthday-cake.jpg", caption: "生日蛋糕" },
-    { id: "mint-fan", file: "mint-fan.jpg", caption: "薄荷小风扇" },
-    { id: "garden-plaid", file: "garden-plaid.jpg", caption: "花园格裙" },
-    { id: "garden-fern", file: "garden-fern.jpg", caption: "蕨叶旁边" },
-    { id: "flower-bench", file: "flower-bench.jpg", caption: "花墙长椅" },
-    { id: "flower-bench-wide", file: "flower-bench-wide.jpg", caption: "花墙前面" },
-    { id: "straw-hat-table", file: "straw-hat-table.jpg", caption: "草帽餐桌" },
-    { id: "straw-hat-hands", file: "straw-hat-hands.jpg", caption: "草帽俏皮" },
-    { id: "brick-smile", file: "brick-smile.jpg", caption: "砖墙浅笑" },
-    { id: "tea-house", file: "tea-house.jpg", caption: "喝茶小馆" },
-    { id: "orange-tree", file: "orange-tree.jpg", caption: "橘子树下" },
-    { id: "maple-leaf", file: "maple-leaf.jpg", caption: "枫叶秋日" },
+    { id: "yb01", file: "yb01.jpg", caption: "白纱窗边" },
+    { id: "yb02", file: "yb02.jpg", caption: "生日蛋糕" },
+    { id: "yb03", file: "yb03.jpg", caption: "薄荷小风扇" },
+    { id: "yb04", file: "yb04.jpg", caption: "花园格裙" },
+    { id: "yb05", file: "yb05.jpg", caption: "蕨叶旁边" },
+    { id: "yb06", file: "yb06.jpg", caption: "花墙长椅" },
+    { id: "yb07", file: "yb07.jpg", caption: "花墙前面" },
+    { id: "yb08", file: "yb08.jpg", caption: "草帽餐桌" },
+    { id: "yb09", file: "yb09.jpg", caption: "草帽俏皮" },
+    { id: "yb10", file: "yb10.jpg", caption: "砖墙浅笑" },
+    { id: "yb11", file: "yb11.jpg", caption: "喝茶小馆" },
+    { id: "yb12", file: "yb12.jpg", caption: "橘子树下" },
+    { id: "yb13", file: "yb13.jpg", caption: "枫叶秋日" },
   ];
 
   const slots = catalog.map((photo, i) => {
@@ -46,7 +46,7 @@ const MemoryPhotos = (() => {
   let viewer = null;
   let viewerIndex = 0;
   let basePath = "./assets/photos/";
-  const photoVersion = "3";
+  const photoVersion = "4";
 
   function resolveBase() {
     const script = document.querySelector('script[src*="memories.js"]');
@@ -74,6 +74,7 @@ const MemoryPhotos = (() => {
       if (images.has(photo.id)) continue;
       const img = new Image();
       img.decoding = "async";
+      img.fetchPriority = "high";
       img.onload = () => {
         ready++;
       };
