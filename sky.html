@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#091321" />
+    <meta name="application-version" content="0.11.0" />
+    <meta
+      name="description"
+      content="叶宝，圣诞快乐。雪夜里的一棵光树，挂着照片，也可以展开成星河。"
+    />
+    <title>叶宝，圣诞快乐</title>
+    <link rel="icon" href="data:," />
+    <link
+      rel="preload"
+      href="./assets/tree-type/display.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./assets/star-type/guide.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./night-v5/night.css?v=0.11.0-6ec4283e" />
+    <link rel="stylesheet" href="./night-v5/galaxy.css?v=0.11.0-dc4b854f" />
+    <link rel="stylesheet" href="./night-v5/memories.css?v=0.11.0-b98f5ce5" />
+    <script defer src="./night-v5/art.js?v=0.11.0-af9ba840"></script>
+    <script defer src="./night-v5/horizon.js?v=0.11.0-ac553782"></script>
+    <script defer src="./night-v5/deer.js?v=0.11.0-084bba04"></script>
+    <script defer src="./night-v5/meteor-field.js?v=0.11.0-767b07f7"></script>
+    <script defer src="./night-v5/cosmos.js?v=0.11.0-fea87875"></script>
+    <script defer src="./night-v5/starlight.js?v=0.11.0-9eebca9a"></script>
+    <script defer src="./night-v5/skyfire.js?v=0.11.0-b1115f6c"></script>
+    <script defer src="./night-v5/photons.js?v=0.11.0-b17ad4bf"></script>
+    <script defer src="./night-v5/scene.js?v=0.11.0-4916c572"></script>
+    <script defer src="./night-v5/tracker-core.js?v=0.11.0-e4fbfdce"></script>
+    <script defer src="./night-v5/hands.js?v=0.11.0-6f2661d3"></script>
+    <script defer src="./night-v5/music.js?v=0.11.0-726886fa"></script>
+    <script
+      defer
+      src="./night-v5/vendor/pako-inflate.js?v=0.11.0-a515f0a7"
+    ></script>
+    <script defer src="./night-v5/greetings.js?v=0.11.0-8e50b1f7"></script>
+    <script defer src="./night-v5/galaxy.js?v=0.11.0-b91bf097"></script>
+    <script defer src="./night-v5/memories.js?v=0.11.0-1247501a"></script>
+    <script defer src="./night-v5/experience.js?v=0.11.0-092f7478"></script>
+  </head>
+  <body>
+    <main class="room">
+      <section
+        id="stage"
+        aria-label="雪夜中的光子圣诞树"
+        data-camera="off"
+        data-phase="gather"
+      >
+        <canvas id="land" class="art-layer" aria-hidden="true"></canvas>
+        <canvas id="photons" class="art-layer" aria-hidden="true"></canvas>
+        <canvas id="air" class="art-layer" aria-hidden="true"></canvas>
+        <div id="objects" role="group" aria-label="可以拾取的星屑和顶星"></div>
+        <p id="formed-wish" aria-live="polite" hidden></p>
+      </section>
+      <header class="top">
+        <div class="masthead">
+          <div class="nameplate">
+            <span class="sigil" aria-hidden="true"></span>
+            <h1>叶宝，圣诞快乐</h1>
+          </div>
+          <div class="field-guide" aria-live="polite" aria-atomic="true">
+            <p id="hint">拖动转树，点照片可以看大图。</p>
+          </div>
+          <div class="stage-actions">
+            <button id="back-stage" type="button" class="link-button" hidden>
+              返回</button
+            ><button id="next-stage" type="button" class="stage-link">
+              选好颜色 <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="tools">
+          <button
+            id="sound"
+            class="icon-button"
+            type="button"
+            aria-label="开启音乐"
+            aria-pressed="false"
+            title="开启音乐"
+          >
+            <span class="equalizer" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i><i></i
+            ></span>
+          </button>
+          <button
+            id="camera-toggle"
+            class="camera-button"
+            type="button"
+            aria-pressed="false"
+          >
+            <span class="camera-icon" aria-hidden="true"></span
+            ><span id="camera-label">开启手势</span>
+          </button>
+          <p id="camera-status" role="status"></p>
+        </div>
+      </header>
+      <footer class="bottom" hidden>
+        <div class="journey-actions">
+          <button id="edit-tree" class="link-button" type="button">
+            继续选色
+          </button>
+          <button id="replay-tree" class="link-button" type="button">
+            重看点亮
+          </button>
+          <button
+            id="open-galaxy"
+            class="link-button"
+            type="button"
+            aria-pressed="false"
+          >
+            展开星河
+          </button>
+          <button id="send-tree" class="action" type="button">
+            送给她 <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </footer>
+      <aside
+        id="hand-monitor"
+        aria-label="手势取景"
+        data-open="true"
+        data-live="false"
+        data-state="off"
+      >
+        <div id="camera-frame">
+          <video
+            id="camera"
+            muted
+            playsinline
+            autoplay
+            aria-label="本机摄像头镜像预览"
+            aria-hidden="true"
+          ></video>
+          <span class="monitor-label"
+            ><i aria-hidden="true"></i
+            ><span id="monitor-title">手势取景</span></span
+          >
+          <div id="monitor-panel">
+            <button
+              id="monitor-action"
+              type="button"
+              aria-describedby="monitor-message"
+            >
+              <span class="camera-icon" aria-hidden="true"></span
+              ><span id="monitor-action-label">开启摄像头</span>
+            </button>
+            <p id="monitor-message">镜像画面仅在本机显示</p>
+          </div>
+        </div>
+        <button
+          id="toggle-preview"
+          class="link-button"
+          type="button"
+          aria-controls="camera-frame"
+          aria-expanded="true"
+          hidden
+        >
+          收起手势小窗
+        </button>
+      </aside>
+      <dialog id="greeting" aria-labelledby="letter-heading">
+        <div class="card-head">
+          <h2 id="letter-heading">把这棵树送给她</h2>
+          <button
+            class="close"
+            id="close-letter"
+            type="button"
+            aria-label="回到雪夜"
+          ></button>
+        </div>
+        <div class="inputs">
+          <label
+            >送给<input
+              id="field-to"
+              maxlength="48"
+              placeholder="她的名字"
+              autocomplete="off"
+          /></label>
+          <label
+            >署名<input
+              id="field-from"
+              maxlength="48"
+              placeholder="你的名字"
+              autocomplete="off"
+          /></label>
+          <label class="wide"
+            >祝福<textarea
+              id="field-wish"
+              maxlength="360"
+              rows="3"
+              placeholder="想对她说的话"
+            ></textarea>
+          </label>
+          <div class="wide photo-options">
+            <img id="photo-thumbnail" alt="已选择的照片" hidden />
+            <button class="link-button" data-photo-pick type="button">
+              选一张照片随信分享
+            </button>
+            <button class="link-button" data-photo-remove type="button" hidden>
+              移除照片
+            </button>
+          </div>
+        </div>
+        <div class="exports">
+          <button id="save-html" class="action" type="button">
+            保存独立网页</button
+          ><button id="preview-letter" class="link-button" type="button">
+            预览收礼效果 ↗
+          </button>
+        </div>
+        <div class="export-note">
+          <a class="another-tree" href="./" target="_blank" rel="noopener"
+            >再点亮一棵 ↗</a
+          ><span role="status" id="export-status"
+            >保存后，可以用浏览器打开这个网页文件。</span
+          >
+        </div>
+      </dialog>
+      <dialog id="memory-view" class="memory-view" aria-label="照片回忆">
+        <div class="memory-card">
+          <button class="memory-close" type="button" data-memory-close aria-label="关闭照片">×</button>
+          <img alt="" />
+          <p data-memory-caption></p>
+          <div class="memory-nav">
+            <button type="button" data-memory-prev>上一张</button>
+            <button type="button" data-memory-next>下一张</button>
+          </div>
+        </div>
+      </dialog>
+      <input id="galaxy-photo" type="file" accept="image/*" hidden />
+      <noscript>请开启浏览器的 JavaScript 来点亮这棵光树。</noscript>
+    </main>
+  <script type="application/json" id="sky-example">{"v":6,"t":"rose","a":0.36,"n":["叶宝","叶宝，圣诞快乐。愿这个冬夜，也为你留一盏灯。",""],"d":[["silver",0.57],["rose",0.34],["silver",0.76],["apricot",0.48],["amber",0.66],["silver",0.26],["rose",0.26]],"o":[],"g":"meteor","p":""}</script>
+  </body>
+</html>
