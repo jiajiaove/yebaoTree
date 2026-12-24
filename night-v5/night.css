@@ -90,6 +90,10 @@ textarea:focus-visible {
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  background:
+    radial-gradient(120% 70% at 50% 108%, #1a3144 0%, transparent 58%),
+    radial-gradient(80% 50% at 78% 18%, #16324a 0%, transparent 52%),
+    #091321;
 }
 .art-layer,
 #objects {

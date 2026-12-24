@@ -128,6 +128,10 @@ class ChristmasEve {
           },
           { once: true, capture: true },
         );
+    } else if (!this.example && this.phase === "complete") {
+      // The gift page used to wait on a blank canvas, then jump to the finished
+      // tree. Play the lighting ceremony as soon as the renderer is ready.
+      this.beginFormation();
     }
     this.resizeWatcher = new ResizeObserver(() => this.resize());
     this.resizeWatcher.observe(this.stage);
